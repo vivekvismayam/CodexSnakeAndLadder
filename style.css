@@ -156,9 +156,10 @@ body::after {
   height: calc(100vh - 24px);
   margin: 12px auto;
   display: grid;
-  grid-template-columns: 300px minmax(0, 1fr);
+  grid-template-columns: minmax(280px, 320px) minmax(0, 1fr);
   gap: 18px;
   align-items: stretch;
+  overflow: hidden;
 }
 
 .control-panel,
@@ -174,8 +175,9 @@ body::after {
 }
 
 .board-panel {
-  grid-template-columns: minmax(0, 1fr) 240px;
+  grid-template-columns: minmax(0, 1fr) clamp(200px, 22vw, 240px);
   align-items: center;
+  overflow: hidden;
 }
 
 .board-side-panel {
@@ -716,6 +718,7 @@ button:disabled {
 
 .board-frame {
   width: 100%;
+  min-width: 0;
   padding: 8px;
   background:
     radial-gradient(circle at top left, var(--frame-highlight), transparent 34%),
@@ -757,7 +760,7 @@ body.dark-mode .pawn-message-banner {
 
 .board {
   position: relative;
-  width: min(100%, calc(100vh - 42px), calc(100vw - 352px));
+  width: min(100%, calc(100vh - 42px));
   max-width: calc(100% - 4px);
   max-height: calc(100% - 4px);
   aspect-ratio: 1 / 1;
