@@ -996,19 +996,21 @@ body.dark-mode .pawn-message-banner {
 }
 
 .board-overlay .snake-cheek {
-  fill: rgba(255, 255, 255, 0.12);
+  fill: rgba(255, 218, 120, 0.42);
 }
 
 .board-overlay .snake-head-highlight {
-  fill: rgba(255, 255, 255, 0.14);
+  fill: rgba(255, 255, 255, 0.3);
 }
 
 .board-overlay .snake-eye {
-  fill: #1f1f1f;
+  fill: #fffdf7;
+  stroke: rgba(40, 36, 44, 0.65);
+  stroke-width: 0.09;
 }
 
 .board-overlay .snake-pupil {
-  fill: #f8f5ea;
+  fill: #15151a;
 }
 
 .board-overlay .snake-eye-shine {
@@ -1019,12 +1021,20 @@ body.dark-mode .pawn-message-banner {
   fill: rgba(110, 46, 54, 0.55);
 }
 
+.board-overlay .snake-smile {
+  fill: none;
+  stroke: rgba(102, 64, 38, 0.72);
+  stroke-width: 0.16;
+  stroke-linecap: round;
+}
+
 .board-overlay .snake-tongue {
   fill: none;
-  stroke: #9f1d2c;
-  stroke-width: 0.24;
+  stroke: #d81f3d;
+  stroke-width: 0.32;
   stroke-linecap: round;
   stroke-linejoin: round;
+  filter: drop-shadow(0 0 0.12rem rgba(216, 31, 61, 0.32));
 }
 
 .players-list {

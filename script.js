@@ -587,60 +587,117 @@ function drawSnake(overlay, start, end, theme) {
   });
 
   const head = createSvgElement("ellipse", {
-    cx: start.x,
-    cy: start.y,
-    rx: 2.15,
-    ry: 1.55,
-    transform: `rotate(${(Math.atan2(dy, dx) * 180) / Math.PI} ${start.x} ${start.y})`,
+    cx: start.x + tangentX * 0.24,
+    cy: start.y + tangentY * 0.24,
+    rx: 2.22,
+    ry: 2.02,
+    transform: `rotate(${(Math.atan2(dy, dx) * 180) / Math.PI * 0.35} ${start.x + tangentX * 0.24} ${start.y + tangentY * 0.24})`,
     class: "snake-head"
   });
   head.style.fill = theme.head;
   head.style.stroke = theme.bodyDark;
 
   const jaw = createSvgElement("ellipse", {
-    cx: start.x + tangentX * 0.62,
-    cy: start.y + tangentY * 0.62,
-    rx: 0.92,
-    ry: 0.58,
-    transform: `rotate(${(Math.atan2(dy, dx) * 180) / Math.PI} ${start.x + tangentX * 0.62} ${start.y + tangentY * 0.62})`,
+    cx: start.x + tangentX * 0.98,
+    cy: start.y + tangentY * 0.98,
+    rx: 1.5,
+    ry: 1.06,
+    transform: `rotate(${(Math.atan2(dy, dx) * 180) / Math.PI * 0.28} ${start.x + tangentX * 0.98} ${start.y + tangentY * 0.98})`,
     class: "snake-jaw"
   });
   jaw.style.fill = theme.belly;
 
   const headHighlight = createSvgElement("ellipse", {
-    cx: start.x - normalX * 0.45 - tangentX * 0.3,
-    cy: start.y - normalY * 0.45 - tangentY * 0.3,
-    rx: 0.7,
-    ry: 0.34,
-    transform: `rotate(${(Math.atan2(dy, dx) * 180) / Math.PI} ${start.x - normalX * 0.45 - tangentX * 0.3} ${start.y - normalY * 0.45 - tangentY * 0.3})`,
+    cx: start.x - normalX * 0.62 - tangentX * 0.18,
+    cy: start.y - normalY * 0.62 - tangentY * 0.18,
+    rx: 0.66,
+    ry: 0.92,
+    transform: `rotate(${(Math.atan2(dy, dx) * 180) / Math.PI * 0.2} ${start.x - normalX * 0.62 - tangentX * 0.18} ${start.y - normalY * 0.62 - tangentY * 0.18})`,
     class: "snake-head-highlight"
   });
   headHighlight.style.fill = theme.accent;
 
-  const cheek = createSvgElement("ellipse", {
-    cx: start.x - normalX * 0.52 - tangentX * 0.22,
-    cy: start.y - normalY * 0.52 - tangentY * 0.22,
-    rx: 0.46,
-    ry: 0.24,
+  const cheekLeft = createSvgElement("ellipse", {
+    cx: start.x + tangentX * 0.88 + normalX * 0.5,
+    cy: start.y + tangentY * 0.88 + normalY * 0.5,
+    rx: 0.28,
+    ry: 0.2,
     class: "snake-cheek"
   });
 
-  const eye = createSvgElement("circle", {
-    cx: start.x + normalX * 0.48 - tangentX * 0.16,
-    cy: start.y + normalY * 0.48 - tangentY * 0.16,
-    r: 0.22,
+  const cheekRight = createSvgElement("ellipse", {
+    cx: start.x + tangentX * 0.88 - normalX * 0.5,
+    cy: start.y + tangentY * 0.88 - normalY * 0.5,
+    rx: 0.28,
+    ry: 0.2,
+    class: "snake-cheek"
+  });
+
+  const eyeLeft = createSvgElement("ellipse", {
+    cx: start.x + tangentX * 0.02 + normalX * 0.96,
+    cy: start.y + tangentY * 0.02 + normalY * 0.96,
+    rx: 0.52,
+    ry: 0.68,
     class: "snake-eye"
   });
 
-  const pupil = createSvgElement("circle", {
-    cx: start.x + normalX * 0.54 - tangentX * 0.08,
-    cy: start.y + normalY * 0.54 - tangentY * 0.08,
-    r: 0.08,
+  const eyeRight = createSvgElement("ellipse", {
+    cx: start.x + tangentX * 0.02 - normalX * 0.96,
+    cy: start.y + tangentY * 0.02 - normalY * 0.96,
+    rx: 0.52,
+    ry: 0.68,
+    class: "snake-eye"
+  });
+
+  const pupilLeft = createSvgElement("circle", {
+    cx: start.x + tangentX * 0.16 + normalX * 0.86,
+    cy: start.y + tangentY * 0.16 + normalY * 0.86,
+    r: 0.16,
     class: "snake-pupil"
   });
 
+  const pupilRight = createSvgElement("circle", {
+    cx: start.x + tangentX * 0.16 - normalX * 0.86,
+    cy: start.y + tangentY * 0.16 - normalY * 0.86,
+    r: 0.16,
+    class: "snake-pupil"
+  });
+
+  const eyeShineLeft = createSvgElement("circle", {
+    cx: start.x - tangentX * 0.1 + normalX * 1.04,
+    cy: start.y - tangentY * 0.1 + normalY * 1.04,
+    r: 0.13,
+    class: "snake-eye-shine"
+  });
+
+  const eyeShineRight = createSvgElement("circle", {
+    cx: start.x - tangentX * 0.1 - normalX * 1.04,
+    cy: start.y - tangentY * 0.1 - normalY * 1.04,
+    r: 0.13,
+    class: "snake-eye-shine"
+  });
+
+  const nostrilLeft = createSvgElement("circle", {
+    cx: start.x + tangentX * 1.12 + normalX * 0.24,
+    cy: start.y + tangentY * 1.12 + normalY * 0.24,
+    r: 0.11,
+    class: "snake-nostril"
+  });
+
+  const nostrilRight = createSvgElement("circle", {
+    cx: start.x + tangentX * 1.12 - normalX * 0.24,
+    cy: start.y + tangentY * 1.12 - normalY * 0.24,
+    r: 0.11,
+    class: "snake-nostril"
+  });
+
+  const smile = createSvgElement("path", {
+    d: `M ${start.x + tangentX * 0.94 + normalX * 0.58} ${start.y + tangentY * 0.94 + normalY * 0.58} Q ${start.x + tangentX * 1.42} ${start.y + tangentY * 1.58} ${start.x + tangentX * 0.94 - normalX * 0.58} ${start.y + tangentY * 0.94 - normalY * 0.58}`,
+    class: "snake-smile"
+  });
+
   const tongue = createSvgElement("path", {
-    d: `M ${start.x + tangentX * 1.6} ${start.y + tangentY * 1.6} l ${tangentX * 0.62 + normalX * 0.18} ${tangentY * 0.62 + normalY * 0.18} m ${-normalX * 0.18} ${-normalY * 0.18} l ${tangentX * 0.62 - normalX * 0.18} ${tangentY * 0.62 - normalY * 0.18}`,
+    d: `M ${start.x + tangentX * 1.42} ${start.y + tangentY * 1.42} l ${tangentX * 0.68 + normalX * 0.24} ${tangentY * 0.68 + normalY * 0.24} m ${-normalX * 0.22} ${-normalY * 0.22} l ${tangentX * 0.68 - normalX * 0.24} ${tangentY * 0.68 - normalY * 0.24}`,
     class: "snake-tongue"
   });
   tongue.style.stroke = theme.tongue;
@@ -661,7 +718,27 @@ function drawSnake(overlay, start, end, theme) {
   tail.style.fill = theme.bodyDark;
   tail.style.stroke = theme.bodyDark;
 
-  overlay.append(body, tail, belly, ...scales, head, jaw, headHighlight, cheek, eye, pupil, tongue);
+  overlay.append(
+    body,
+    tail,
+    belly,
+    ...scales,
+    head,
+    jaw,
+    headHighlight,
+    cheekLeft,
+    cheekRight,
+    eyeLeft,
+    eyeRight,
+    pupilLeft,
+    pupilRight,
+    eyeShineLeft,
+    eyeShineRight,
+    nostrilLeft,
+    nostrilRight,
+    smile,
+    tongue
+  );
 }
 
 function getConfiguredPlayerNames(count) {
