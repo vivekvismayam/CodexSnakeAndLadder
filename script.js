@@ -697,7 +697,7 @@ function drawSnake(overlay, start, end, theme) {
   });
 
   const tongue = createSvgElement("path", {
-    d: `M ${start.x + tangentX * 1.42} ${start.y + tangentY * 1.42} l ${tangentX * 0.68 + normalX * 0.24} ${tangentY * 0.68 + normalY * 0.24} m ${-normalX * 0.22} ${-normalY * 0.22} l ${tangentX * 0.68 - normalX * 0.24} ${tangentY * 0.68 - normalY * 0.24}`,
+    d: `M ${start.x + tangentX * 1.38} ${start.y + tangentY * 1.38} l ${tangentX * 0.82 + normalX * 0.3} ${tangentY * 0.82 + normalY * 0.3} m ${-normalX * 0.28} ${-normalY * 0.28} l ${tangentX * 0.82 - normalX * 0.3} ${tangentY * 0.82 - normalY * 0.3}`,
     class: "snake-tongue"
   });
   tongue.style.stroke = theme.tongue;

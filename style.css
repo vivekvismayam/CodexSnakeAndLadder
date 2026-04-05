@@ -166,6 +166,7 @@ body::after {
   display: grid;
   gap: 12px;
   min-height: 0;
+  min-width: 0;
 }
 
 .control-panel {
@@ -191,8 +192,8 @@ body::after {
 .title-block h1 {
   margin: 0;
   font-family: "Baloo 2", sans-serif;
-  font-size: clamp(2rem, 3.1vw, 3.05rem);
-  line-height: 0.92;
+  font-size: clamp(1.72rem, 2.45vw, 2.72rem);
+  line-height: 0.96;
 }
 
 .color-title {
@@ -202,6 +203,7 @@ body::after {
   gap: 0.02em;
   width: 100%;
   white-space: nowrap;
+  min-width: 0;
 }
 
 .title-part {
@@ -248,7 +250,7 @@ body::after {
 .subtitle {
   margin-top: 6px;
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   line-height: 1.25;
 }
 
@@ -621,6 +623,20 @@ button:disabled {
 
 .player-card-header {
   gap: 8px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.player-card-header .label {
+  flex: 0 0 auto;
+}
+
+.player-card-header .mini-note {
+  flex: 1 1 150px;
+  min-width: 0;
+  text-align: right;
+  font-size: 0.72rem;
+  line-height: 1.15;
 }
 
 .turn-header {
@@ -1031,10 +1047,10 @@ body.dark-mode .pawn-message-banner {
 .board-overlay .snake-tongue {
   fill: none;
   stroke: #d81f3d;
-  stroke-width: 0.32;
+  stroke-width: 0.4;
   stroke-linecap: round;
   stroke-linejoin: round;
-  filter: drop-shadow(0 0 0.12rem rgba(216, 31, 61, 0.32));
+  filter: drop-shadow(0 0 0.16rem rgba(216, 31, 61, 0.38));
 }
 
 .players-list {
