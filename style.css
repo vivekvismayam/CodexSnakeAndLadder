@@ -1,6 +1,8 @@
 :root {
   --bg-top: #fff4ee;
   --bg-bottom: #f6dce1;
+  --chat-pattern: rgba(255, 255, 255, 0.18);
+  --chat-pattern-soft: rgba(255, 255, 255, 0.08);
   --bubble-top: #8ee3ff;
   --bubble-bottom: #ffbd73;
   --panel: rgba(255, 248, 250, 0.88);
@@ -44,6 +46,8 @@
 body.dark-mode {
   --bg-top: #181727;
   --bg-bottom: #0f1721;
+  --chat-pattern: rgba(255, 255, 255, 0.08);
+  --chat-pattern-soft: rgba(255, 255, 255, 0.035);
   --bubble-top: #5d4f8c;
   --bubble-bottom: #235c49;
   --panel: rgba(29, 31, 48, 0.86);
@@ -92,9 +96,19 @@ body {
   font-family: "Nunito", sans-serif;
   color: var(--ink);
   background:
-    radial-gradient(circle at top left, rgba(255, 255, 255, 0.8), transparent 28%),
-    radial-gradient(circle at bottom right, rgba(255, 255, 255, 0.55), transparent 25%),
+    radial-gradient(circle at 12px 12px, var(--chat-pattern) 0 2px, transparent 2.5px),
+    radial-gradient(circle at 36px 28px, var(--chat-pattern-soft) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 22px 42px, var(--chat-pattern) 0 1.6px, transparent 2.2px),
+    radial-gradient(circle at 52px 12px, var(--chat-pattern-soft) 0 1.8px, transparent 2.4px),
+    radial-gradient(circle at 68px 34px, var(--chat-pattern) 0 2px, transparent 2.6px),
+    radial-gradient(circle at 82px 18px, var(--chat-pattern-soft) 0 1.4px, transparent 2px),
+    radial-gradient(circle at 14px 70px, var(--chat-pattern-soft) 0 1.7px, transparent 2.3px),
+    radial-gradient(circle at 44px 64px, var(--chat-pattern) 0 2px, transparent 2.6px),
+    radial-gradient(circle at 76px 72px, var(--chat-pattern-soft) 0 1.6px, transparent 2.2px),
+    linear-gradient(135deg, transparent 0 46%, var(--chat-pattern-soft) 46% 54%, transparent 54% 100%),
+    linear-gradient(45deg, transparent 0 46%, var(--chat-pattern-soft) 46% 54%, transparent 54% 100%),
     linear-gradient(160deg, var(--bg-top), var(--bg-bottom));
+  background-size: 96px 96px, 96px 96px, 96px 96px, 96px 96px, 96px 96px, 96px 96px, 96px 96px, 96px 96px, 96px 96px, 96px 96px, auto;
   overflow: hidden;
 }
 
@@ -163,9 +177,42 @@ body::after {
 .title-block h1 {
   margin: 0;
   font-family: "Baloo 2", sans-serif;
-  font-size: clamp(1.75rem, 2.2vw, 2.45rem);
-  line-height: 0.95;
+  font-size: clamp(2rem, 3.1vw, 3.05rem);
+  line-height: 0.92;
 }
+
+.color-title {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.02em;
+  width: 100%;
+  white-space: nowrap;
+}
+
+.title-part {
+  display: inline-block;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.title-gap {
+  width: 0.28em;
+}
+
+.title-part-1 { color: #ff6b6b; }
+.title-part-2 { color: #ff9f43; }
+.title-part-3 { color: #ffd166; }
+.title-part-4 { color: #06d6a0; }
+.title-part-5 { color: #4d96ff; }
+.title-part-6 { color: #9b5de5; }
+.title-part-7 { color: #f15bb5; }
+.title-part-8 { color: #43aa8b; }
+.title-part-9 { color: #f28482; }
+.title-part-10 { color: #f6bd60; }
+.title-part-11 { color: #84a59d; }
+.title-part-12 { color: #577590; }
+.title-part-13 { color: #00c2a8; }
+.title-part-14 { color: #ff6fb5; }
 
 .eyebrow,
 .label,
@@ -240,8 +287,8 @@ body::after {
 
 .credit-text {
   margin: 0;
-  color: var(--muted);
-  font-size: 0.8rem;
+  color: color-mix(in srgb, var(--muted) 78%, white 22%);
+  font-size: 0.72rem;
   line-height: 1.35;
   font-weight: 400;
 }

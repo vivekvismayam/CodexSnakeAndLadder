@@ -13,9 +13,14 @@
   <main class="app-shell">
     <section class="control-panel">
       <div class="title-block">
-        <p class="eyebrow">Browser Game</p>
-        <h1>Snake and Ladder</h1>
-        <p class="subtitle">Play solo or with up to five players on one screen.</p>
+        <h1 class="color-title" aria-label="Snake and Ladder">
+          <span class="title-part title-part-1">S</span><span class="title-part title-part-2">n</span><span class="title-part title-part-3">a</span><span class="title-part title-part-4">k</span><span class="title-part title-part-5">e</span>
+          <span class="title-gap"></span>
+          <span class="title-part title-part-6">a</span><span class="title-part title-part-7">n</span><span class="title-part title-part-8">d</span>
+          <span class="title-gap"></span>
+          <span class="title-part title-part-9">L</span><span class="title-part title-part-10">a</span><span class="title-part title-part-11">d</span><span class="title-part title-part-12">d</span><span class="title-part title-part-13">e</span><span class="title-part title-part-14">r</span>
+        </h1>
+        <p class="subtitle">Play solo or with up to ten players on one screen.</p>
       </div>
 
       <div class="menu-launch-row">
@@ -86,6 +91,7 @@
         <div class="settings-card">
           <label for="playerCount">Number of players</label>
           <select id="playerCount" aria-label="Number of players">
+            <option value="1">1 Player vs System</option>
             <option value="2" selected>2 Players</option>
             <option value="3">3 Players</option>
             <option value="4">4 Players</option>

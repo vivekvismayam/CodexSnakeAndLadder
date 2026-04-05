@@ -67,6 +67,7 @@ let state = {
 let audioContext;
 let soundEnabled = true;
 let selectedPlayerTimer = null;
+let systemTurnTimer = null;
 const encouragementMessages = [
   "I am here!",
   "I am fighting for you!",
@@ -682,21 +683,23 @@ function renderPlayerNameInputs() {
 
   playerNamesElement.innerHTML = "";
 
-  for (let index = 0; index < playerCount; index += 1) {
+  const editableCount = playerCount === 1 ? 1 : playerCount;
+
+  for (let index = 0; index < editableCount; index += 1) {
     const wrapper = document.createElement("div");
     wrapper.className = "name-field";
 
     const label = document.createElement("label");
     label.setAttribute("for", `playerName${index + 1}`);
-    label.textContent = `Player ${index + 1} Name`;
+    label.textContent = playerCount === 1 ? "Your Name" : `Player ${index + 1} Name`;
 
     const input = document.createElement("input");
     input.className = "name-input";
     input.id = `playerName${index + 1}`;
     input.type = "text";
     input.maxLength = 20;
-    input.placeholder = `Player ${index + 1}`;
-    input.value = existingNames[index] || `Player ${index + 1}`;
+    input.placeholder = playerCount === 1 ? "You" : `Player ${index + 1}`;
+    input.value = existingNames[index] || (playerCount === 1 ? "You" : `Player ${index + 1}`);
 
     wrapper.append(label, input);
     playerNamesElement.appendChild(wrapper);
@@ -705,12 +708,34 @@ function renderPlayerNameInputs() {
 
 function createPlayers(count) {
   const names = getConfiguredPlayerNames(count);
+  if (count === 1) {
+    return [
+      {
+        id: 1,
+        name: names[0] || "You",
+        position: 1,
+        color: playerPalette[0],
+        icon: playerAnimals[0],
+        isSystem: false
+      },
+      {
+        id: 2,
+        name: "System",
+        position: 1,
+        color: playerPalette[1],
+        icon: playerAnimals[1],
+        isSystem: true
+      }
+    ];
+  }
+
   return Array.from({ length: count }, (_, index) => ({
     id: index + 1,
     name: names[index],
     position: 1,
     color: playerPalette[index % playerPalette.length],
-    icon: playerAnimals[index % playerAnimals.length]
+    icon: playerAnimals[index % playerAnimals.length],
+    isSystem: false
   }));
 }
 
@@ -729,6 +754,13 @@ function clearSelectedPlayerHighlight() {
     pawnMessageBanner.style.color = "";
     pawnMessageBanner.style.borderColor = "";
     pawnMessageBanner.style.boxShadow = "";
+  }
+}
+
+function clearSystemTurnTimer() {
+  if (systemTurnTimer) {
+    window.clearTimeout(systemTurnTimer);
+    systemTurnTimer = null;
   }
 }
 
@@ -907,6 +939,19 @@ function nextTurn() {
   state.currentPlayerIndex = (state.currentPlayerIndex + 1) % state.players.length;
 }
 
+function scheduleSystemTurnIfNeeded() {
+  clearSystemTurnTimer();
+  const currentPlayer = state.players[state.currentPlayerIndex];
+  if (!currentPlayer || !currentPlayer.isSystem || state.gameOver) {
+    return;
+  }
+
+  systemTurnTimer = window.setTimeout(() => {
+    systemTurnTimer = null;
+    handleRoll();
+  }, 850);
+}
+
 function resolveMove(player, steps) {
   const proposedPosition = player.position + steps;
   if (proposedPosition > boardSize) {
@@ -1026,6 +1071,7 @@ function render() {
 
 function startNewGame() {
   const playerCount = Number(playerCountElement.value);
+  clearSystemTurnTimer();
   state = {
     players: createPlayers(playerCount),
     currentPlayerIndex: 0,
@@ -1050,6 +1096,7 @@ async function handleRoll() {
     return;
   }
 
+  clearSystemTurnTimer();
   state.isRolling = true;
   render();
 
@@ -1094,6 +1141,7 @@ async function handleRoll() {
   state.isRolling = false;
   setMessage(`${currentTurnMessage} ${nextPlayer.name}'s turn next.`);
   render();
+  scheduleSystemTurnIfNeeded();
 }
 
 createBoard();
@@ -1107,7 +1155,10 @@ if (newGameButton) {
 }
 
 if (playerCountElement) {
-  playerCountElement.addEventListener("change", renderPlayerNameInputs);
+  playerCountElement.addEventListener("change", () => {
+    clearSystemTurnTimer();
+    renderPlayerNameInputs();
+  });
 }
 
 if (diceDisplay) {
