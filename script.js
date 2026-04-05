@@ -607,6 +607,16 @@ function drawSnake(overlay, start, end, theme) {
   });
   jaw.style.fill = theme.belly;
 
+  const muzzle = createSvgElement("ellipse", {
+    cx: start.x + tangentX * 1.06,
+    cy: start.y + tangentY * 1.06,
+    rx: 1.02,
+    ry: 0.7,
+    transform: `rotate(${(Math.atan2(dy, dx) * 180) / Math.PI * 0.2} ${start.x + tangentX * 1.06} ${start.y + tangentY * 1.06})`,
+    class: "snake-muzzle"
+  });
+  muzzle.style.fill = theme.belly;
+
   const headHighlight = createSvgElement("ellipse", {
     cx: start.x - normalX * 0.62 - tangentX * 0.18,
     cy: start.y - normalY * 0.62 - tangentY * 0.18,
@@ -647,6 +657,16 @@ function drawSnake(overlay, start, end, theme) {
     rx: 0.52,
     ry: 0.68,
     class: "snake-eye"
+  });
+
+  const eyeBrowLeft = createSvgElement("path", {
+    d: `M ${start.x - tangentX * 0.2 + normalX * 1.34} ${start.y - tangentY * 0.2 + normalY * 1.34} Q ${start.x - tangentX * 0.5 + normalX * 1.02} ${start.y - tangentY * 0.5 + normalY * 1.02} ${start.x - tangentX * 0.28 + normalX * 0.64} ${start.y - tangentY * 0.28 + normalY * 0.64}`,
+    class: "snake-brow"
+  });
+
+  const eyeBrowRight = createSvgElement("path", {
+    d: `M ${start.x - tangentX * 0.2 - normalX * 1.34} ${start.y - tangentY * 0.2 - normalY * 1.34} Q ${start.x - tangentX * 0.5 - normalX * 1.02} ${start.y - tangentY * 0.5 - normalY * 1.02} ${start.x - tangentX * 0.28 - normalX * 0.64} ${start.y - tangentY * 0.28 - normalY * 0.64}`,
+    class: "snake-brow"
   });
 
   const pupilLeft = createSvgElement("circle", {
@@ -696,6 +716,21 @@ function drawSnake(overlay, start, end, theme) {
     class: "snake-smile"
   });
 
+  const mouthCorners = [
+    createSvgElement("circle", {
+      cx: start.x + tangentX * 0.92 + normalX * 0.58,
+      cy: start.y + tangentY * 0.92 + normalY * 0.58,
+      r: 0.06,
+      class: "snake-mouth-dot"
+    }),
+    createSvgElement("circle", {
+      cx: start.x + tangentX * 0.92 - normalX * 0.58,
+      cy: start.y + tangentY * 0.92 - normalY * 0.58,
+      r: 0.06,
+      class: "snake-mouth-dot"
+    })
+  ];
+
   const tongue = createSvgElement("path", {
     d: `M ${start.x + tangentX * 1.38} ${start.y + tangentY * 1.38} l ${tangentX * 0.82 + normalX * 0.3} ${tangentY * 0.82 + normalY * 0.3} m ${-normalX * 0.28} ${-normalY * 0.28} l ${tangentX * 0.82 - normalX * 0.3} ${tangentY * 0.82 - normalY * 0.3}`,
     class: "snake-tongue"
@@ -725,9 +760,12 @@ function drawSnake(overlay, start, end, theme) {
     ...scales,
     head,
     jaw,
+    muzzle,
     headHighlight,
     cheekLeft,
     cheekRight,
+    eyeBrowLeft,
+    eyeBrowRight,
     eyeLeft,
     eyeRight,
     pupilLeft,
@@ -737,6 +775,7 @@ function drawSnake(overlay, start, end, theme) {
     nostrilLeft,
     nostrilRight,
     smile,
+    ...mouthCorners,
     tongue
   );
 }

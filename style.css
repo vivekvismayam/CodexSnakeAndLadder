@@ -1011,6 +1011,12 @@ body.dark-mode .pawn-message-banner {
   fill: rgba(244, 206, 131, 0.96);
 }
 
+.board-overlay .snake-muzzle {
+  fill: rgba(250, 232, 150, 0.98);
+  stroke: rgba(173, 126, 56, 0.5);
+  stroke-width: 0.08;
+}
+
 .board-overlay .snake-cheek {
   fill: rgba(255, 218, 120, 0.42);
 }
@@ -1022,7 +1028,7 @@ body.dark-mode .pawn-message-banner {
 .board-overlay .snake-eye {
   fill: #fffdf7;
   stroke: rgba(40, 36, 44, 0.65);
-  stroke-width: 0.09;
+  stroke-width: 0.11;
 }
 
 .board-overlay .snake-pupil {
@@ -1037,11 +1043,22 @@ body.dark-mode .pawn-message-banner {
   fill: rgba(110, 46, 54, 0.55);
 }
 
+.board-overlay .snake-brow {
+  fill: none;
+  stroke: rgba(72, 88, 39, 0.68);
+  stroke-width: 0.14;
+  stroke-linecap: round;
+}
+
 .board-overlay .snake-smile {
   fill: none;
   stroke: rgba(102, 64, 38, 0.72);
-  stroke-width: 0.16;
+  stroke-width: 0.18;
   stroke-linecap: round;
+}
+
+.board-overlay .snake-mouth-dot {
+  fill: rgba(105, 68, 42, 0.55);
 }
 
 .board-overlay .snake-tongue {
