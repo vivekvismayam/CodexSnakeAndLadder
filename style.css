@@ -144,6 +144,18 @@ body::after {
   grid-template-rows: auto auto minmax(0, 1fr);
 }
 
+.board-panel {
+  grid-template-columns: minmax(0, 1fr) 240px;
+  align-items: center;
+}
+
+.board-side-panel {
+  display: grid;
+  gap: 12px;
+  align-content: center;
+  min-height: 100%;
+}
+
 .title-block {
   padding: 2px 0 0;
 }
@@ -196,8 +208,42 @@ body::after {
   display: grid;
   align-content: start;
   gap: 8px;
-  min-height: 206px;
+  min-height: 228px;
   overflow: hidden;
+}
+
+.side-turn-card {
+  min-height: 0;
+  align-self: center;
+}
+
+.how-to-card {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.how-to-list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  display: grid;
+  gap: 5px;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.credit-card {
+  display: grid;
+  gap: 6px;
+}
+
+.credit-text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.35;
+  font-weight: 400;
 }
 
 .settings-card {
@@ -520,7 +566,7 @@ button:disabled {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 112px;
   align-items: start;
-  min-height: 112px;
+  min-height: 126px;
 }
 
 .turn-info {
@@ -532,8 +578,9 @@ button:disabled {
 .turn-dice {
   display: grid;
   place-items: center;
-  align-self: start;
-  padding-top: 10px;
+  align-self: center;
+  padding-top: 0;
+  min-width: 0;
 }
 
 .turn-display,
@@ -557,12 +604,14 @@ button:disabled {
   border: 2px solid var(--dice-border);
   box-shadow: var(--dice-shadow);
   font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", sans-serif;
-  font-size: 3.8rem;
+  font-size: 3.25rem;
   font-weight: 400;
+  line-height: 1;
   color: var(--ink);
   margin: 0;
   align-self: center;
   justify-self: center;
+  overflow: hidden;
 }
 
 .dice-display.rolling {
@@ -591,7 +640,32 @@ button:disabled {
   display: grid;
   place-items: center;
   min-height: 0;
-  overflow: hidden;
+  overflow: visible;
+  position: relative;
+}
+
+.pawn-message-banner {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 14px;
+  z-index: 8;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #49506e;
+  border: 1px solid rgba(94, 106, 154, 0.14);
+  box-shadow: 0 10px 18px rgba(53, 72, 113, 0.16);
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+}
+
+body.dark-mode .pawn-message-banner {
+  background: rgba(36, 40, 62, 0.95);
+  color: #f0f2ff;
+  border-color: rgba(208, 214, 255, 0.14);
 }
 
 .board {
@@ -602,8 +676,8 @@ button:disabled {
   aspect-ratio: 1 / 1;
   display: grid;
   grid-template-columns: repeat(10, 1fr);
-  border-radius: 28px;
-  overflow: hidden;
+  border-radius: 0;
+  overflow: visible;
   border: 3px solid var(--board-border);
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.08)),
@@ -646,6 +720,7 @@ button:disabled {
   min-height: 0;
   border: 1px solid rgba(108, 121, 160, 0.09);
   padding: 7px 6px 5px;
+  overflow: visible;
 }
 
 .cell-meta {
@@ -679,11 +754,12 @@ button:disabled {
   align-content: center;
   justify-items: center;
   gap: 1px;
-  overflow: hidden;
-  z-index: 3;
+  overflow: visible;
+  z-index: 12;
 }
 
 .token {
+  position: relative;
   width: 26px;
   height: 26px;
   padding: 0;
@@ -700,6 +776,19 @@ button:disabled {
   line-height: 1;
   font-weight: 700;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+}
+
+.token.selected {
+  z-index: 20;
+  transform: scale(1.08);
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.95),
+    0 0 0 5px rgba(255, 226, 120, 0.72),
+    0 10px 18px rgba(53, 72, 113, 0.28);
+}
+
+.board-overlay {
+  z-index: 2;
 }
 
 .tokens.count-1 {
@@ -751,16 +840,16 @@ button:disabled {
 }
 
 .tokens.count-10 {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  inset: 12px 1px 1px 1px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  inset: 12px 0 0 0;
   align-content: end;
 }
 
 .tokens.count-10 .token {
-  width: 14px;
-  height: 14px;
-  font-size: 0.48rem;
-  border-width: 1.2px;
+  width: 11px;
+  height: 11px;
+  font-size: 0.36rem;
+  border-width: 1px;
 }
 
 .board-overlay {
@@ -885,6 +974,13 @@ button:disabled {
   box-shadow: var(--active-player-shadow);
 }
 
+.player-row.selected-row {
+  border-color: rgba(255, 219, 110, 0.75);
+  box-shadow:
+    0 10px 20px rgba(255, 201, 79, 0.14),
+    inset 0 0 0 1px rgba(255, 230, 145, 0.28);
+}
+
 .player-info {
   display: flex;
   align-items: center;
@@ -942,6 +1038,14 @@ button:disabled {
 
   .control-panel {
     grid-template-rows: auto;
+  }
+
+  .board-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .board-side-panel {
+    min-height: 0;
   }
 
   .board {
@@ -1010,13 +1114,13 @@ button:disabled {
   }
 
   .tokens.count-10 {
-    inset: 12px 1px 1px 1px;
+    inset: 12px 0 0 0;
   }
 
   .tokens.count-10 .token {
-    width: 12px;
-    height: 12px;
-    font-size: 0.42rem;
+    width: 10px;
+    height: 10px;
+    font-size: 0.34rem;
   }
 
   .cell {
@@ -1034,7 +1138,7 @@ button:disabled {
   .dice-display {
     width: 76px;
     height: 76px;
-    font-size: 3.15rem;
+    font-size: 2.75rem;
   }
 
   .cell-number {

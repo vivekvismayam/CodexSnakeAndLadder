@@ -24,20 +24,6 @@
         <button id="soundToggleBtn" class="menu-btn sound-toggle-btn" type="button" aria-pressed="true" aria-label="Sound on">🔊</button>
       </div>
 
-      <div class="card game-card">
-        <div class="turn-row">
-          <div class="turn-info">
-            <p class="label">Current Turn</p>
-            <p id="turnDisplay" class="turn-display">Player 1</p>
-          </div>
-          <div class="turn-dice">
-            <button id="diceDisplay" class="dice-display" type="button" aria-live="polite" aria-label="Roll dice">-</button>
-          </div>
-        </div>
-
-        <p id="message" class="message">Choose the number of players and click the dice to start.</p>
-      </div>
-
       <div class="card player-card">
         <div class="player-card-header">
           <p class="label">Players</p>
@@ -45,11 +31,43 @@
         </div>
         <div id="playersList" class="players-list"></div>
       </div>
+
     </section>
 
     <section class="board-panel">
       <div class="board-frame">
+        <div id="pawnMessageBanner" class="pawn-message-banner" hidden></div>
         <div id="board" class="board" aria-label="Snake and Ladder board"></div>
+      </div>
+
+      <div class="board-side-panel">
+        <div class="card game-card side-turn-card">
+          <div class="turn-row">
+            <div class="turn-info">
+              <p class="label">Current Turn</p>
+              <p id="turnDisplay" class="turn-display">Player 1</p>
+            </div>
+            <div class="turn-dice">
+              <button id="diceDisplay" class="dice-display" type="button" aria-live="polite" aria-label="Roll dice">-</button>
+            </div>
+          </div>
+
+          <p id="message" class="message">Choose the number of players and click the dice to start.</p>
+        </div>
+
+        <div class="card how-to-card">
+          <p class="label">How to play</p>
+          <ul class="how-to-list">
+            <li>Click the dice and race to square 100.</li>
+            <li>Ladders move you up and snakes bring you down.</li>
+            <li>You need the exact roll to finish.</li>
+          </ul>
+        </div>
+
+        <div class="card credit-card">
+          <p class="label">Credits</p>
+          <p class="credit-text">Developed by Vivek M using Codex</p>
+        </div>
       </div>
     </section>
   </main>
@@ -82,15 +100,6 @@
           <div id="playerNames" class="player-names" aria-label="Player names"></div>
 
           <button id="newGameBtn" class="primary-btn" type="button">Start New Game</button>
-        </div>
-
-        <div class="menu-help">
-          <p class="label">How to play</p>
-          <ul>
-            <li>Click the dice and race to square 100.</li>
-            <li>Ladders move you up and snakes bring you down.</li>
-            <li>You need the exact roll to finish.</li>
-          </ul>
         </div>
       </div>
     </div>

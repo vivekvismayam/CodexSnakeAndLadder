@@ -52,17 +52,28 @@ const closeMenuButton = document.getElementById("closeMenuBtn");
 const winModal = document.getElementById("winModal");
 const winMessageElement = document.getElementById("winMessage");
 const closeWinButton = document.getElementById("closeWinBtn");
+const pawnMessageBanner = document.getElementById("pawnMessageBanner");
 
 let state = {
   players: [],
   currentPlayerIndex: 0,
   gameOver: false,
   isRolling: false,
-  movingPlayerId: null
+  movingPlayerId: null,
+  selectedPlayerId: null,
+  selectedPlayerMessage: ""
 };
 
 let audioContext;
 let soundEnabled = true;
+let selectedPlayerTimer = null;
+const encouragementMessages = [
+  "I am here!",
+  "I am fighting for you!",
+  "Way to go! We will win!",
+  "Keep going, I have this!",
+  "We are climbing to victory!"
+];
 
 function applyTheme(theme) {
   const isDark = theme === "dark";
@@ -703,6 +714,44 @@ function createPlayers(count) {
   }));
 }
 
+function clearSelectedPlayerHighlight() {
+  if (selectedPlayerTimer) {
+    window.clearTimeout(selectedPlayerTimer);
+    selectedPlayerTimer = null;
+  }
+
+  state.selectedPlayerId = null;
+  state.selectedPlayerMessage = "";
+  if (pawnMessageBanner) {
+    pawnMessageBanner.hidden = true;
+    pawnMessageBanner.textContent = "";
+    pawnMessageBanner.style.background = "";
+    pawnMessageBanner.style.color = "";
+    pawnMessageBanner.style.borderColor = "";
+    pawnMessageBanner.style.boxShadow = "";
+  }
+}
+
+function highlightPlayerPawn(player) {
+  clearSelectedPlayerHighlight();
+  state.selectedPlayerId = player.id;
+  state.selectedPlayerMessage = encouragementMessages[Math.floor(Math.random() * encouragementMessages.length)];
+  if (pawnMessageBanner) {
+    pawnMessageBanner.textContent = `${player.name}: ${state.selectedPlayerMessage}`;
+    pawnMessageBanner.style.background = `${player.color}c4`;
+    pawnMessageBanner.style.color = "#ffffff";
+    pawnMessageBanner.style.borderColor = `${player.color}d8`;
+    pawnMessageBanner.style.boxShadow = `0 10px 18px ${player.color}33`;
+    pawnMessageBanner.hidden = false;
+  }
+  render();
+
+  selectedPlayerTimer = window.setTimeout(() => {
+    clearSelectedPlayerHighlight();
+    render();
+  }, 2000);
+}
+
 function updateBoardTokens() {
   boardElement.querySelectorAll(".tokens").forEach((tokenTray) => {
     tokenTray.innerHTML = "";
@@ -732,10 +781,11 @@ function updateBoardTokens() {
       }
 
       const token = document.createElement("span");
-      token.className = "token";
+      token.className = `token${player.id === state.selectedPlayerId ? " selected" : ""}`;
       token.style.background = player.color;
       token.textContent = player.icon;
       token.title = `${player.name} on ${player.position}`;
+
       targetCell.appendChild(token);
     });
   });
@@ -746,7 +796,8 @@ function updatePlayersList() {
 
   state.players.forEach((player, index) => {
     const row = document.createElement("div");
-    row.className = `player-row${index === state.currentPlayerIndex && !state.gameOver ? " active" : ""}`;
+    row.className = `player-row${index === state.currentPlayerIndex && !state.gameOver ? " active" : ""}${player.id === state.selectedPlayerId ? " selected-row" : ""}`;
+    row.tabIndex = 0;
 
     const info = document.createElement("div");
     info.className = "player-info";
@@ -770,6 +821,13 @@ function updatePlayersList() {
     textBlock.append(name, meta);
     info.append(chip, textBlock);
     row.append(info);
+    row.addEventListener("click", () => highlightPlayerPawn(player));
+    row.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        highlightPlayerPawn(player);
+      }
+    });
     playersListElement.appendChild(row);
   });
 }
@@ -973,9 +1031,12 @@ function startNewGame() {
     currentPlayerIndex: 0,
     gameOver: false,
     isRolling: false,
-    movingPlayerId: null
+    movingPlayerId: null,
+    selectedPlayerId: null,
+    selectedPlayerMessage: ""
   };
 
+  clearSelectedPlayerHighlight();
   diceDisplay.textContent = "-";
   diceDisplay.classList.remove("rolling");
   setMessage(`${state.players[0].name} starts from square 1. Click the dice to begin.`);
