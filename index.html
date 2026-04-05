@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snake and Ladder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="control-panel">
+      <div class="title-block">
+        <p class="eyebrow">Browser Game</p>
+        <h1>Snake and Ladder</h1>
+        <p class="subtitle">Play solo or with up to five players on one screen.</p>
+      </div>
+
+      <div class="menu-launch-row">
+        <button id="menuBtn" class="menu-btn icon-btn" type="button" aria-label="Open game menu">☰</button>
+        <button id="themeToggleBtn" class="menu-btn icon-btn theme-toggle-btn" type="button" aria-pressed="false" aria-label="Dark mode">🌙</button>
+        <button id="soundToggleBtn" class="menu-btn sound-toggle-btn" type="button" aria-pressed="true" aria-label="Sound on">🔊</button>
+      </div>
+
+      <div class="card game-card">
+        <div class="turn-row">
+          <div class="turn-info">
+            <p class="label">Current Turn</p>
+            <p id="turnDisplay" class="turn-display">Player 1</p>
+          </div>
+          <div class="turn-dice">
+            <button id="diceDisplay" class="dice-display" type="button" aria-live="polite" aria-label="Roll dice">-</button>
+          </div>
+        </div>
+
+        <p id="message" class="message">Choose the number of players and click the dice to start.</p>
+      </div>
+
+      <div class="card player-card">
+        <div class="player-card-header">
+          <p class="label">Players</p>
+          <p class="mini-note">Shared-screen multiplayer</p>
+        </div>
+        <div id="playersList" class="players-list"></div>
+      </div>
+    </section>
+
+    <section class="board-panel">
+      <div class="board-frame">
+        <div id="board" class="board" aria-label="Snake and Ladder board"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="menuModal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Game Menu</p>
+          <h2 id="menuTitle">Setup and Rules</h2>
+        </div>
+        <button id="closeMenuBtn" class="modal-close" type="button" aria-label="Close game menu">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="settings-card">
+          <label for="playerCount">Number of players</label>
+          <select id="playerCount" aria-label="Number of players">
+            <option value="2" selected>2 Players</option>
+            <option value="3">3 Players</option>
+            <option value="4">4 Players</option>
+            <option value="5">5 Players</option>
+            <option value="6">6 Players</option>
+            <option value="7">7 Players</option>
+            <option value="8">8 Players</option>
+            <option value="9">9 Players</option>
+            <option value="10">10 Players</option>
+          </select>
+
+          <div id="playerNames" class="player-names" aria-label="Player names"></div>
+
+          <button id="newGameBtn" class="primary-btn" type="button">Start New Game</button>
+        </div>
+
+        <div class="menu-help">
+          <p class="label">How to play</p>
+          <ul>
+            <li>Click the dice and race to square 100.</li>
+            <li>Ladders move you up and snakes bring you down.</li>
+            <li>You need the exact roll to finish.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="winModal" class="win-backdrop" hidden>
+    <div class="win-card" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+      <div class="win-confetti" aria-hidden="true">
+        <span class="confetti confetti-1"></span>
+        <span class="confetti confetti-2"></span>
+        <span class="confetti confetti-3"></span>
+        <span class="confetti confetti-4"></span>
+        <span class="confetti confetti-5"></span>
+        <span class="confetti confetti-6"></span>
+        <span class="confetti confetti-7"></span>
+        <span class="confetti confetti-8"></span>
+      </div>
+      <p class="eyebrow">Victory</p>
+      <h2 id="winTitle">We Have a Winner!</h2>
+      <p id="winMessage" class="win-message">Player 1 reached square 100.</p>
+      <button id="closeWinBtn" class="primary-btn win-close-btn" type="button">Close Celebration</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
