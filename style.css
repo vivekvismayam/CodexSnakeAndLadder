@@ -1,8 +1,8 @@
 :root {
-  --bg-top: #fff4ee;
-  --bg-bottom: #f6dce1;
-  --chat-pattern: rgba(255, 255, 255, 0.18);
-  --chat-pattern-soft: rgba(255, 255, 255, 0.08);
+  --bg-top: #163d35;
+  --bg-bottom: #0e2b25;
+  --chat-pattern: rgba(255, 255, 255, 0.12);
+  --chat-pattern-soft: rgba(255, 255, 255, 0.05);
   --bubble-top: #8ee3ff;
   --bubble-bottom: #ffbd73;
   --panel: rgba(255, 248, 250, 0.88);
@@ -96,19 +96,33 @@ body {
   font-family: "Nunito", sans-serif;
   color: var(--ink);
   background:
-    radial-gradient(circle at 12px 12px, var(--chat-pattern) 0 2px, transparent 2.5px),
-    radial-gradient(circle at 36px 28px, var(--chat-pattern-soft) 0 1.5px, transparent 2px),
-    radial-gradient(circle at 22px 42px, var(--chat-pattern) 0 1.6px, transparent 2.2px),
-    radial-gradient(circle at 52px 12px, var(--chat-pattern-soft) 0 1.8px, transparent 2.4px),
-    radial-gradient(circle at 68px 34px, var(--chat-pattern) 0 2px, transparent 2.6px),
-    radial-gradient(circle at 82px 18px, var(--chat-pattern-soft) 0 1.4px, transparent 2px),
-    radial-gradient(circle at 14px 70px, var(--chat-pattern-soft) 0 1.7px, transparent 2.3px),
-    radial-gradient(circle at 44px 64px, var(--chat-pattern) 0 2px, transparent 2.6px),
-    radial-gradient(circle at 76px 72px, var(--chat-pattern-soft) 0 1.6px, transparent 2.2px),
-    linear-gradient(135deg, transparent 0 46%, var(--chat-pattern-soft) 46% 54%, transparent 54% 100%),
-    linear-gradient(45deg, transparent 0 46%, var(--chat-pattern-soft) 46% 54%, transparent 54% 100%),
+    repeating-linear-gradient(
+      23deg,
+      transparent 0 24px,
+      var(--chat-pattern-soft) 24px 26px,
+      transparent 26px 58px
+    ),
+    repeating-linear-gradient(
+      67deg,
+      transparent 0 18px,
+      var(--chat-pattern) 18px 19.5px,
+      transparent 19.5px 47px
+    ),
+    repeating-linear-gradient(
+      121deg,
+      transparent 0 28px,
+      var(--chat-pattern-soft) 28px 30px,
+      transparent 30px 64px
+    ),
+    repeating-linear-gradient(
+      149deg,
+      transparent 0 14px,
+      rgba(255, 255, 255, 0.035) 14px 15px,
+      transparent 15px 36px
+    ),
+    radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.06), transparent 0 16%),
+    radial-gradient(circle at 82% 18%, rgba(255, 255, 255, 0.04), transparent 0 14%),
     linear-gradient(160deg, var(--bg-top), var(--bg-bottom));
-  background-size: 96px 96px, 96px 96px, 96px 96px, 96px 96px, 96px 96px, 96px 96px, 96px 96px, 96px 96px, 96px 96px, 96px 96px, auto;
   overflow: hidden;
 }
 
@@ -609,25 +623,35 @@ button:disabled {
   gap: 8px;
 }
 
-.game-card .turn-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 112px;
-  align-items: start;
-  min-height: 126px;
+.turn-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
 }
 
-.turn-info {
-  align-self: start;
-  padding-top: 10px;
-  min-width: 0;
+.game-card .turn-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 112px;
+  width: 100%;
+}
+
+.turn-header .label,
+.turn-display {
+  white-space: nowrap;
 }
 
 .turn-dice {
   display: grid;
   place-items: center;
-  align-self: center;
-  padding-top: 0;
+  width: 100%;
   min-width: 0;
+  min-height: 0;
+  justify-items: center;
+  padding-left: 0;
+  margin: 0 auto;
 }
 
 .turn-display,
@@ -985,6 +1009,14 @@ body.dark-mode .pawn-message-banner {
 
 .board-overlay .snake-pupil {
   fill: #f8f5ea;
+}
+
+.board-overlay .snake-eye-shine {
+  fill: rgba(255, 255, 255, 0.95);
+}
+
+.board-overlay .snake-nostril {
+  fill: rgba(110, 46, 54, 0.55);
 }
 
 .board-overlay .snake-tongue {
